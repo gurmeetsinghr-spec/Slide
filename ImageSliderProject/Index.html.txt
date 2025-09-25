@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Instagram Style Slider</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="carousel">
+    <div class="carousel-track">
+      <img src="images/img1.jpg" class="carousel-slide">
+      <img src="images/img2.jpg" class="carousel-slide">
+      <img src="images/img3.jpg" class="carousel-slide">
+      <img src="images/img4.jpg" class="carousel-slide">
+      <img src="images/img5.jpg" class="carousel-slide">
+    </div>
+    <button class="carousel-btn prev">‹</button>
+    <button class="carousel-btn next">›</button>
+  </div>
+
+  <script>
+    const track = document.querySelector('.carousel-track');
+    const slides = Array.from(track.children);
+    const nextBtn = document.querySelector('.next');
+    const prevBtn = document.querySelector('.prev');
+    let currentIndex = 0;
+
+    function updateSlidePosition() {
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      updateSlidePosition();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+      updateSlidePosition();
+    });
+  </script>
+</body>
+</html>
